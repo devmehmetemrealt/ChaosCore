@@ -1,33 +1,30 @@
-# ChaosCore
+# ChaosCore 2.0.0 — CHAOS SMP
 
-CHAOS SMP için Paper 1.21.8 eklentisi. Java 21 + Maven + SQLite.
+Paper 1.21.8 / Java 21 / SQLite. Build with `mvn clean verify`.
 
-## Derleme
-```bash
-mvn clean package
-```
-Çıktı: `target/ChaosCore.jar`
+## Important authentication note
+The built-in `/register` and `/login` password gate is intended for **offline-mode (cracked) servers only**. On online-mode servers, Mojang/Microsoft session authentication already protects player identity; set `auth.enabled: false`. Do not switch `online-mode` off just to use this plugin without understanding the security consequences. Use a proxy/firewall and a secure server configuration.
 
-GitHub Actions, `main` veya `master` dalına push / PR yapıldığında otomatik derler. JAR, Actions çalışmasının Artifacts bölümünden alınır.
+Passwords are hashed with PBKDF2-HMAC-SHA256 (120,000 iterations, random 16-byte salt); plaintext passwords are not stored. This is a basic authentication module, not a replacement for a dedicated, security-audited auth plugin. Keep regular database backups.
 
-## Kurulum
-1. Sunucunun Java 21 ile çalıştığından emin ol.
-2. `ChaosCore.jar` dosyasını `plugins/` klasörüne koy.
-3. Sunucuyu başlat. Ayarlar `plugins/ChaosCore/config.yml`, veri `plugins/ChaosCore/chaoscore.db` altında tutulur.
-4. Spawn ayarlamak için `/setspawn` kullan.
+## Included
+- `/register`, `/login`, `/changepassword`; pre-login movement, chat, interaction, damage, item-drop and command restrictions; login timeout.
+- Configurable TAB header/footer, rank prefix, sidebar scoreboard and rank nametags.
+- Welcome titles/sounds and first-join inventory menu.
+- SQLite groups, per-player permission nodes, internal balance, `/bal`, `/pay`, `/eco`.
+- `/pv`, `/msg`, `/r`, spawn, homes.
+- `/chaos panel`, `/chaos reload`, `/chaos setgroup`, `/chaos prefix`, `/chaos tab`, `/chaos scoreboard`.
+- Moderation: `/fly`, `/vanish`, `/heal`, `/feed`, `/gm`, `/invsee`, `/enderchest`, `/broadcast`, `/staffchat`, `/freeze`, `/clearchat`, `/chatlock`.
+- Tab completion for main subcommands, player names, groups, gamemodes, economy actions and PV pages.
+- GitHub Actions build artifact.
 
-## Komutlar
-- `/chaos help`, `/chaos reload`
-- `/chaos setgroup <oyuncu> <grup>`
-- `/chaos permission <oyuncu> <node> <true|false>`
-- `/chaos prefix <grup> <metin>`
-- `/chaos welcome <başlık>`
-- `/chaos tab <header|footer> <metin>`
-- `/pv [1-5]`
-- `/msg <oyuncu> <mesaj>`, `/r <mesaj>`
-- `/spawn`, `/setspawn`
-- `/sethome [isim]`, `/home [isim]`, `/delhome [isim]`
-- `/bal [oyuncu]`, `/pay <oyuncu> <miktar>`, `/eco <give|take|set> <oyuncu> <miktar>`
+## Setup
+1. Ensure Java 21.
+2. Upload the repository to GitHub.
+3. GitHub Actions builds `target/ChaosCore.jar` on push/PR.
+4. Put the JAR in `plugins/`, start Paper once, then edit `plugins/ChaosCore/config.yml`.
+5. For offline-mode authentication, set `online-mode=false` in `server.properties`, understand the security tradeoffs, use a properly protected network/proxy, and keep `auth.enabled=true`. For online-mode, set `auth.enabled=false`.
+6. Run `/setspawn` in the desired spawn location.
 
-## Notlar
-Bu ilk geliştirme sürümüdür. SQLite tabloları ve temel sistemler hazırdır. Yetki sistemi şu anda grup atama + oyuncu bazlı izin kaydı şeklindedir; tam LuckPerms özellikleri (kalıtım, wildcard, contexts, web editor) henüz yoktur. Menüdeki Discord ve kural içeriklerini config üzerinden sunucuna göre özelleştir. Sanal depo envanteri kapatıldığında kaydedilir.
+## Notes / next iteration
+This is a feature-rich development baseline, not a claim of DonutSMP parity. Test on a staging server before production. GUI buttons for several panel categories, full permission inheritance/contexts/wildcards, packet-level tab animations, cross-server proxy sync, anti-bot/rate limiting, and audited inventory serialization are follow-up work.
