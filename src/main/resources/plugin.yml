@@ -1,39 +1,88 @@
+
 name: ChaosCore
 version: 2.0.0
 main: dev.chaossmp.chaoscore.ChaosCore
 api-version: '1.21.8'
 author: CHAOS SMP
-description: Professional management, authentication and player systems for CHAOS SMP.
+description: Professional management system for CHAOS SMP
+
 commands:
-  chaos: {description: Main ChaosCore command, usage: /chaos}
-  register: {description: Create your server password, usage: /register <password> <confirm>}
-  login: {description: Authenticate to the server, usage: /login <password>}
-  changepassword: {aliases: [changepass], description: Change your password, usage: /changepassword <old> <new>}
-  pv: {description: Personal vault, usage: /pv [page]}
-  msg: {aliases: [tell, w], description: Private message, usage: /msg <player> <message>}
-  r: {aliases: [reply], description: Reply to a private message, usage: /r <message>}
-  spawn: {description: Teleport to spawn}
-  setspawn: {description: Set spawn}
-  sethome: {description: Set a home}
-  home: {description: Teleport home}
-  delhome: {description: Delete a home}
-  bal: {aliases: [balance], description: Show balance}
-  pay: {description: Pay a player}
-  eco: {description: Manage economy}
-  fly: {description: Toggle flight}
-  vanish: {description: Toggle vanish}
-  heal: {description: Heal a player}
-  feed: {description: Feed a player}
-  gm: {aliases: [gamemode], description: Change gamemode}
-  invsee: {description: Inspect inventory}
-  enderchest: {aliases: [ec], description: Open ender chest}
-  broadcast: {aliases: [bc], description: Broadcast a message}
-  staffchat: {aliases: [sc], description: Staff chat}
-  freeze: {description: Freeze or unfreeze a player}
-  clearchat: {description: Clear chat}
-  chatlock: {description: Toggle public chat}
+  chaos:
+    description: Main ChaosCore command
+    usage: "/chaos"
+  register:
+    description: Create your server password
+    usage: "/register <password> <confirm>"
+  login:
+    description: Authenticate to the server
+    usage: "/login <password>"
+  changepassword:
+    aliases: [changepass]
+    description: Change your password
+    usage: "/changepassword <old> <new>"
+  pv:
+    description: Personal vault
+    usage: "/pv [page]"
+  msg:
+    aliases: [tell, w]
+    description: Private message
+    usage: "/msg <player> <message>"
+  r:
+    aliases: [reply]
+    description: Reply to a private message
+    usage: "/r <message>"
+  spawn:
+    description: Teleport to spawn
+  setspawn:
+    description: Set spawn
+  sethome:
+    description: Set a home
+  home:
+    description: Teleport home
+  delhome:
+    description: Delete a home
+  bal:
+    aliases: [balance]
+    description: Show balance
+  pay:
+    description: Pay a player
+  eco:
+    description: Manage economy
+  fly:
+    description: Toggle flight
+  vanish:
+    description: Toggle vanish
+  heal:
+    description: Heal a player
+  feed:
+    description: Feed a player
+  gm:
+    aliases: [gamemode]
+    description: Change gamemode
+  invsee:
+    description: Inspect inventory
+  enderchest:
+    aliases: [ec]
+    description: Open ender chest
+  broadcast:
+    aliases: [bc]
+    description: Broadcast a message
+  staffchat:
+    aliases: [sc]
+    description: Staff chat
+  freeze:
+    description: Freeze or unfreeze a player
+  clearchat:
+    description: Clear chat
+  chatlock:
+    description: Toggle public chat
+
 permissions:
-  chaos.admin: {default: op}
-  chaos.staff: {default: op}
-  chaos.moderate: {default: op}
-  chaos.economy.admin: {default: op}
+  chaos.admin:
+    default: op
+  chaos.staff:
+    default: op
+  chaos.moderate:
+    default: op
+  chaos.economy.admin:
+    default: op
