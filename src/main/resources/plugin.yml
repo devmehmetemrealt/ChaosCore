@@ -1,0 +1,53 @@
+name: ChaosCore
+version: 1.0.0
+main: dev.chaossmp.chaoscore.ChaosCore
+api-version: '1.21.8'
+author: CHAOS SMP
+description: CHAOS SMP management, permissions, menus and player utilities.
+commands:
+  chaos:
+    description: ChaosCore management command
+    usage: /chaos
+  pv:
+    description: Open your personal vault
+    usage: /pv [1-5]
+  msg:
+    aliases: [tell, whisper]
+    description: Send a private message
+    usage: /msg <player> <message>
+  r:
+    aliases: [reply]
+    description: Reply to the last private message
+    usage: /r <message>
+  spawn:
+    description: Teleport to server spawn
+    usage: /spawn
+  setspawn:
+    description: Set server spawn
+    usage: /setspawn
+  sethome:
+    description: Set a home
+    usage: /sethome [name]
+  home:
+    description: Teleport to a home
+    usage: /home [name]
+  delhome:
+    description: Delete a home
+    usage: /delhome [name]
+  bal:
+    aliases: [balance]
+    description: Show your balance
+    usage: /bal [player]
+  pay:
+    description: Pay another player
+    usage: /pay <player> <amount>
+  eco:
+    description: Manage internal economy
+    usage: /eco <give|take|set> <player> <amount>
+permissions:
+  chaos.admin:
+    default: op
+  chaos.staff:
+    default: op
+  chaos.pv.others:
+    default: op
