@@ -1,0 +1,26 @@
+name: Build ChaosCore
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build plugin
+        run: mvn -B clean package
+      - name: Upload ChaosCore.jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChaosCore-${{ github.sha }}
+          path: target/ChaosCore.jar
+          if-no-files-found: error
