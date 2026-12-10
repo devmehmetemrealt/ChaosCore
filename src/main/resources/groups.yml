@@ -1,0 +1,76 @@
+# ChaosCore rutbe (grup) dosyasi - oyun icinden /rank komutuyla da duzenlenebilir.
+# weight    : yuksek = tab listesinde ve name tag siralamasinda daha ustte
+# parents   : bu gruptan yetki miras alir
+# permissions: "-" ile baslayan yetki yasaklar. "*" tum yetkiler, "plugin.*" joker yetkiler.
+#              Yasaklamalari (-x) joker yetkiden SONRA yaz.
+# prefix    : isimden once gorunur (bosluk otomatik eklenir)
+# name-color: isim rengi (white, gray, red, gold ...)
+groups:
+  default:
+    display: "Oyuncu"
+    prefix: "&7[Oyuncu]"
+    suffix: ""
+    name-color: "gray"
+    weight: 1
+    default: true
+    parents: []
+    permissions:
+      - chaos.pv.1
+      - chaos.homes.2
+  vip:
+    display: "VIP"
+    prefix: "&a[VIP]"
+    name-color: "green"
+    weight: 10
+    parents: [default]
+    permissions:
+      - chaos.pv.3
+      - chaos.homes.4
+      - chaos.chat.color
+  helper:
+    display: "Helper"
+    prefix: "&9[Helper]"
+    name-color: "blue"
+    weight: 50
+    parents: [vip]
+    permissions:
+      - chaos.staff
+      - chaos.staffchat
+      - chaos.vanish
+      - chaos.vanish.see
+      - chaos.invsee
+      - chaos.clearchat
+      - minecraft.command.kick
+      - minecraft.command.teleport
+  mod:
+    display: "Moderator"
+    prefix: "&6[Mod]"
+    name-color: "gold"
+    weight: 70
+    parents: [helper]
+    permissions:
+      - chaos.staffmode
+      - chaos.gamemode
+      - chaos.tp.bypass
+      - chaos.pv.others
+      - chaos.heal
+      - minecraft.command.ban
+      - minecraft.command.pardon
+  admin:
+    display: "Admin"
+    prefix: "&c&l[Admin]"
+    name-color: "red"
+    weight: 90
+    parents: [mod]
+    permissions:
+      - chaos.*
+      - minecraft.command.*
+      - bukkit.command.*
+  owner:
+    display: "Kurucu"
+    prefix: "&4&l[Kurucu]"
+    name-color: "dark_red"
+    weight: 100
+    parents: [admin]
+    permissions:
+      - "*"

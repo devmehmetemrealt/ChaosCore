@@ -1,30 +1,44 @@
-# ChaosCore 2.0.0 — CHAOS SMP
+# ChaosCore - CHAOS SMP
 
-Paper 1.21.8 / Java 21 / SQLite. Build with `mvn clean verify`.
+Paper **1.21.8** (Java 21) icin yonetim, giris ve yetki eklentisi.
 
-## Important authentication note
-The built-in `/register` and `/login` password gate is intended for **offline-mode (cracked) servers only**. On online-mode servers, Mojang/Microsoft session authentication already protects player identity; set `auth.enabled: false`. Do not switch `online-mode` off just to use this plugin without understanding the security consequences. Use a proxy/firewall and a secure server configuration.
+## Kurulum
+1. Bu klasoru GitHub'a yukle (`main` branch). `Actions` sekmesi jar'i otomatik derler.
+2. Actions > son calisma > **Artifacts > ChaosCore** icinden jar'i indir.
+   (`git tag v1.0.0 && git push --tags` yaparsan Releases'a da jar eklenir.)
+3. Jar'i `plugins/` klasorune at, sunucuyu baslat.
+4. Kendine kurucu rutbesi ver: konsoldan `rank set <isim> owner`
+5. `plugins/ChaosCore/config.yml` icinde `server-ip` ve `info` (discord/magaza) alanlarini duzenle.
 
-Passwords are hashed with PBKDF2-HMAC-SHA256 (120,000 iterations, random 16-byte salt); plaintext passwords are not stored. This is a basic authentication module, not a replacement for a dedicated, security-audited auth plugin. Keep regular database backups.
+Yerelde derlemek icin: `mvn clean package` -> `target/ChaosCore-1.0.0.jar`
 
-## Included
-- `/register`, `/login`, `/changepassword`; pre-login movement, chat, interaction, damage, item-drop and command restrictions; login timeout.
-- Configurable TAB header/footer, rank prefix, sidebar scoreboard and rank nametags.
-- Welcome titles/sounds and first-join inventory menu.
-- SQLite groups, per-player permission nodes, internal balance, `/bal`, `/pay`, `/eco`.
-- `/pv`, `/msg`, `/r`, spawn, homes.
-- `/chaos panel`, `/chaos reload`, `/chaos setgroup`, `/chaos prefix`, `/chaos tab`, `/chaos scoreboard`.
-- Moderation: `/fly`, `/vanish`, `/heal`, `/feed`, `/gm`, `/invsee`, `/enderchest`, `/broadcast`, `/staffchat`, `/freeze`, `/clearchat`, `/chatlock`.
-- Tab completion for main subcommands, player names, groups, gamemodes, economy actions and PV pages.
-- GitHub Actions build artifact.
+## Ozellikler
+| Ozellik | Aciklama |
+|---|---|
+| Admin girisi | `chaos.admin` yetkisi olan girince herkese ses calar, ekranda **adminin ismi + Hos geldin** yazar |
+| Tab menusu | Header/footer, placeholder destekli. `/tab` ile oyun icinden duzenlenir |
+| Karsilama ekrani | Title + ses + sohbet kutusu, ilk giris icin ayri mesaj |
+| Scoreboard | CHAOS SMP, kisiye ozel (rutbe, ping, online, sure, kill/death). `/sb` ile ac/kapat |
+| Yetki sistemi | LuckPerms benzeri: grup, miras, kisisel yetki, joker (`*`), yasaklama (`-yetki`) |
+| Name tag | Kafa ustunde ve tab'da rutbe prefix/suffix + isim rengi, agirliga gore siralama |
+| /pv | Oyuncu kasalari (`chaos.pv.<sayi>` ile sayi artar) |
+| Ev / spawn / tpa | `/sethome /home /delhome /homes /spawn /setspawn /tpa /tpaccept /tpdeny` (bekleme suresi var) |
+| Yetkili araclari | `/vanish /staffmode /fly /god /heal /feed /gm /invsee /ec /clearchat /bc /sc /stafflist /speed /ping` |
+| Sohbet | Rutbe prefix'li sohbet formati, ozel giris/cikis mesajlari |
 
-## Setup
-1. Ensure Java 21.
-2. Upload the repository to GitHub.
-3. GitHub Actions builds `target/ChaosCore.jar` on push/PR.
-4. Put the JAR in `plugins/`, start Paper once, then edit `plugins/ChaosCore/config.yml`.
-5. For offline-mode authentication, set `online-mode=false` in `server.properties`, understand the security tradeoffs, use a properly protected network/proxy, and keep `auth.enabled=true`. For online-mode, set `auth.enabled=false`.
-6. Run `/setspawn` in the desired spawn location.
+## Komutlar
+- `/rank` - rutbe yonetimi (`/rank help`)
+  - `/rank create vip 10` , `/rank setprefix vip &a[VIP]` , `/rank addperm vip chaos.pv.3`
+  - `/rank set <oyuncu> <grup>` , `/rank user <oyuncu> addperm <yetki>`
+- `/tab header add &cYeni satir` , `/tab footer set 2 &7Yazi` , `/tab header remove 1` , `/tab reload`
+- `/chaos reload` - config, rutbe ve tab dosyalarini yeniden yukler
 
-## Notes / next iteration
-This is a feature-rich development baseline, not a claim of DonutSMP parity. Test on a staging server before production. GUI buttons for several panel categories, full permission inheritance/contexts/wildcards, packet-level tab animations, cross-server proxy sync, anti-bot/rate limiting, and audited inventory serialization are follow-up work.
+## Yetkiler
+`chaos.*` hepsini verir. Onemliler: `chaos.admin` (giris efekti), `chaos.staff` (yetkili listesi),
+`chaos.rank`, `chaos.tab.edit`, `chaos.pv.<sayi>`, `chaos.homes.<sayi>`, `chaos.vanish`, `chaos.vanish.see`.
+
+## Notlar
+- Rutbeler `groups.yml`, kisisel ayarlar `users.yml`, kasalar `vaults/` icinde saklanir.
+- Prefix'e bosluk koyma, isimle arasina otomatik bosluk eklenir.
+- Joker yetki (`*`, `minecraft.command.*`) yalnizca o an kayitli yetkileri kapsar; yasaklamalari (`-x`) jokerden sonra yaz.
+- LuckPerms vb. ayri bir yetki eklentisiyle birlikte kullanma, cakisir.

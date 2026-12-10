@@ -1,64 +1,120 @@
-brand:
-  name: "&5&lCHAOS SMP"
-  address: "play.chaossmp.net"
-auth:
+# ==========================================================
+#  ChaosCore - CHAOS SMP
+#  Renk kodlari: &c &l ... , hex: &#ff8800 , MiniMessage: <gradient:red:gold>yazi</gradient>
+#  Placeholderlar: %player% %rank% %prefix% %suffix% %online% %max% %ping% %tps%
+#                  %server% %ip% %world% %kills% %deaths% %playtime% %time% %date% %staff%
+#  (Degisiklikten sonra /chaos reload)
+# ==========================================================
+
+server-name: "CHAOS SMP"
+server-ip: "ip-adresin.com"        # %ip% placeholderi icin kendi IP/adresini yaz
+timezone: "Europe/Istanbul"
+prefix: "&8[&c&lCHAOS&8] &7"
+
+# ---- Sohbet ----
+chat:
   enabled: true
-  # true: login/register required. Use for offline-mode servers only.
-  offline-mode-only: true
-  session-seconds: 0
-  login-timeout-seconds: 60
-  min-password-length: 8
-  max-password-length: 64
-  allow-commands-before-login: [login, register, changepassword, help]
-  spawn-on-join: true
-tab:
-  refresh-ticks: 20
-  header:
-    - "&8&m--------------------------------"
-    - "&5&lCHAOS SMP"
-    - "&7Merhaba, &f%player% &8• &d%rank%"
-    - "&8&m--------------------------------"
-  footer:
-    - "&7Çevrimiçi: &f%online%&8/&f%max%"
-    - "&dplay.chaossmp.net"
-    - "&8&m--------------------------------"
+  format: "%prefix%%player%%suffix% &8» "
+  message-color: "gray"            # oyuncu mesaj rengi (white, gray, ...)
+
+# ---- Giris / Cikis mesajlari ----
+join-quit:
+  custom: true
+  join: "&8[&a+&8] &7%prefix%%player% &7katildi"
+  quit: "&8[&c-&8] &7%prefix%%player% &7ayrildi"
+
+# ---- Admin girisi: herkese ses + ekranda isim ----
+admin-join:
+  enabled: true
+  permission: "chaos.admin"
+  audience: "all"                  # all = herkes, self = sadece adminin kendisi
+  title: "&c&l%player%"
+  subtitle: "&eHos geldin, &6Yonetici&e!"
+  join-message: "&8&m      &r &c&lADMIN &f%player% &csunucuya giris yapti! &8&m      "
+  sound: "ui.toast.challenge_complete"
+  volume: 1.0
+  pitch: 1.0
+  fade-in: 10                      # tick (20 tick = 1 saniye)
+  stay: 70
+  fade-out: 20
+
+# ---- Karsilama ekrani (her oyuncuya) ----
+welcome:
+  enabled: true
+  delay-ticks: 20
+  title: "&c&lCHAOS &f&lSMP"
+  subtitle: "&7Hos geldin, &e%player%&7!"
+  first-title: "&c&lCHAOS &f&lSMP"
+  first-subtitle: "&7Ilk kez hos geldin, &e%player%&7!"
+  sound: "entity.experience_orb.pickup"
+  volume: 1.0
+  pitch: 1.0
+  fade-in: 10
+  stay: 60
+  fade-out: 20
+  lines:
+    - ""
+    - "&8&m                                        "
+    - "  &c&lCHAOS SMP &7sunucusuna hos geldin &e%player%&7!"
+    - ""
+    - "  &c» &7Kurallar: &f/kurallar"
+    - "  &c» &7Discord: &f/discord"
+    - "  &c» &7Kasan: &f/pv  &8| &7Ev: &f/sethome"
+    - "  &c» &7Su an &a%online% &7oyuncu cevrimici"
+    - "&8&m                                        "
+    - ""
+  first-join-broadcast: "&8&m      &r &a&l+ &f%player% &asunucuya ilk kez katildi! &7(#%count%) &8&m      "
+
+# ---- Scoreboard (ekranin sagindaki menu) ----
 scoreboard:
   enabled: true
-  title: "&5&lCHAOS SMP"
+  title: "&c&lCHAOS &f&lSMP"
   lines:
-    - "&8&m----------------"
-    - "&dOyuncu"
-    - "&f%player%"
-    - " "
-    - "&dRütbe"
-    - "&f%rank%"
-    - "&dBakiye"
-    - "&f%balance% ⛃"
-    - "  "
-    - "&dÇevrimiçi"
-    - "&f%online%&7/&f%max%"
-    - "&8&m----------------"
-    - "&5play.chaossmp.net"
-welcome:
-  admin-sound: "UI_TOAST_CHALLENGE_COMPLETE"
-  player-sound: "BLOCK_NOTE_BLOCK_PLING"
-  title: "&5&lCHAOS SMP"
-  subtitle: "&fHoş geldin, &d%player%&f!"
-  first-join-title: "&d&lCHAOS SMP'YE HOŞ GELDİN"
-  first-join-subtitle: "&fKuralları incelemeyi unutma."
-menu:
-  title: "&5&lCHAOS SMP &8• &dBaşlangıç"
-  discord: "discord.gg/chaossmp"
-economy:
-  starting-balance: 250.0
-  currency-symbol: "⛃"
-vault:
-  pages: 5
+    - "&7%date% &8| &7%time%"
+    - ""
+    - "&c» &fOyuncu: &e%player%"
+    - "&c» &fRutbe: &e%rank%"
+    - "&c» &fPing: &a%ping%ms"
+    - ""
+    - "&c» &fCevrimici: &a%online%&7/&a%max%"
+    - "&c» &fSure: &e%playtime%"
+    - "&c» &fOldurme: &a%kills% &fOlum: &c%deaths%"
+    - ""
+    - "&e%ip%"
+
+# ---- Name tag (kafa ustu rutbe) ve tab ismi ----
+nametags:
+  enabled: true
+
+# ---- Isinlanma ----
+teleport:
+  warmup-seconds: 3
+  request-timeout-seconds: 60
+
+# ---- Evler ----
+homes:
+  default-limit: 2                 # chaos.homes.<sayi> yetkisiyle artirilir
+
+# ---- Oyuncu kasalari (/pv) ----
+pv:
   rows: 6
-groups:
-  owner: {prefix: "&4&lOWNER", weight: 100}
-  admin: {prefix: "&c&lADMIN", weight: 90}
-  moderator: {prefix: "&2&lMOD", weight: 70}
-  helper: {prefix: "&b&lHELPER", weight: 50}
-  vip: {prefix: "&6&lVIP", weight: 20}
-  default: {prefix: "&7OYUNCU", weight: 0}
+  default-vaults: 1                # chaos.pv.<sayi> yetkisiyle artirilir
+  max-vaults: 20
+
+# ---- Duyuru ----
+broadcast-format: "&8[&c&lDUYURU&8] &f%msg%"
+
+# ---- Bilgi komutlari (/kurallar /discord /magaza) ----
+info:
+  kurallar:
+    - "&8&m                              "
+    - "&c&lCHAOS SMP &7- Kurallar"
+    - "&c1. &7Hile / x-ray / macro yasak."
+    - "&c2. &7Kufur, hakaret ve reklam yasak."
+    - "&c3. &7Griefing ve hirsizlik yasak."
+    - "&c4. &7Yetkililere saygili ol."
+    - "&8&m                              "
+  discord:
+    - "&c» &7Discord: &fhttps://discord.gg/ornek"
+  magaza:
+    - "&c» &7Magaza: &fhttps://magaza.ornek.com"

@@ -1,0 +1,12 @@
+# Tab menusu - oyun icinden /tab komutuyla duzenlenebilir.
+# Placeholderlar: %player% %rank% %online% %max% %ping% %tps% %server% %ip% %time% %date% %staff%
+header:
+  - ""
+  - "&c&l⚔ CHAOS SMP ⚔"
+  - "&7Hos geldin, &e%player%"
+  - ""
+footer:
+  - ""
+  - "&7Cevrimici: &a%online%&7/&a%max%   &8|   &7Ping: &a%ping%ms   &8|   &7TPS: &a%tps%"
+  - "&e%ip%"
+  - ""

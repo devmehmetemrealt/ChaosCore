@@ -1,88 +1,244 @@
-
 name: ChaosCore
-version: 2.0.0
-main: dev.chaossmp.chaoscore.ChaosCore
-api-version: '1.21.8'
-author: CHAOS SMP
-description: Professional management system for CHAOS SMP
+version: '${project.version}'
+main: net.chaossmp.core.ChaosCore
+api-version: '1.21'
+authors: [ChaosSMP]
+description: CHAOS SMP yonetim, tab menusu, scoreboard, yetki sistemi, name tag ve oyuncu kasalari
 
 commands:
   chaos:
-    description: Main ChaosCore command
-    usage: "/chaos"
-  register:
-    description: Create your server password
-    usage: "/register <password> <confirm>"
-  login:
-    description: Authenticate to the server
-    usage: "/login <password>"
-  changepassword:
-    aliases: [changepass]
-    description: Change your password
-    usage: "/changepassword <old> <new>"
+    description: ChaosCore ana komutu
+    aliases: [chaoscore]
+    usage: /<command> <reload|info>
+  rank:
+    description: Yetki / rutbe sistemi
+    aliases: [lp, grup]
+    permission: chaos.rank
+    usage: /<command> help
+  tab:
+    description: Tab menusu duzenleme
+    aliases: [tabmenu]
+    permission: chaos.tab.edit
+    usage: /<command> <header|footer|reload|preview>
   pv:
-    description: Personal vault
-    usage: "/pv [page]"
-  msg:
-    aliases: [tell, w]
-    description: Private message
-    usage: "/msg <player> <message>"
-  r:
-    aliases: [reply]
-    description: Reply to a private message
-    usage: "/r <message>"
+    description: Oyuncu kasasi
+    aliases: [vault, kasa]
+    permission: chaos.pv
+    usage: /<command> [numara | oyuncu [numara]]
+  kurallar:
+    description: Sunucu kurallari
+    aliases: [rules]
+  discord:
+    description: Discord baglantisi
+  magaza:
+    description: Magaza baglantisi
+    aliases: [store]
   spawn:
-    description: Teleport to spawn
+    description: Spawn noktasina isinlan
+    permission: chaos.spawn
   setspawn:
-    description: Set spawn
-  sethome:
-    description: Set a home
+    description: Spawn noktasini ayarla
+    permission: chaos.setspawn
   home:
-    description: Teleport home
+    description: Evine isinlan
+    permission: chaos.home
+    usage: /<command> [isim]
+  sethome:
+    description: Ev ayarla
+    permission: chaos.home
+    usage: /<command> [isim]
   delhome:
-    description: Delete a home
-  bal:
-    aliases: [balance]
-    description: Show balance
-  pay:
-    description: Pay a player
-  eco:
-    description: Manage economy
-  fly:
-    description: Toggle flight
+    description: Ev sil
+    permission: chaos.home
+    usage: /<command> <isim>
+  homes:
+    description: Evlerini listele
+    permission: chaos.home
+  tpa:
+    description: Isinlanma istegi gonder
+    permission: chaos.tpa
+    usage: /<command> <oyuncu>
+  tpaccept:
+    description: Isinlanma istegini kabul et
+    permission: chaos.tpa
+  tpdeny:
+    description: Isinlanma istegini reddet
+    permission: chaos.tpa
   vanish:
-    description: Toggle vanish
+    description: Gorunmez ol
+    aliases: [v]
+    permission: chaos.vanish
+  fly:
+    description: Ucmayi ac/kapat
+    permission: chaos.fly
+    usage: /<command> [oyuncu]
+  god:
+    description: Olumsuzluk modu
+    permission: chaos.god
+    usage: /<command> [oyuncu]
   heal:
-    description: Heal a player
+    description: Cani ve acligi doldur
+    permission: chaos.heal
+    usage: /<command> [oyuncu]
   feed:
-    description: Feed a player
+    description: Acligi doldur
+    permission: chaos.heal
+    usage: /<command> [oyuncu]
   gm:
-    aliases: [gamemode]
-    description: Change gamemode
+    description: Oyun modu degistir
+    aliases: [gmode]
+    permission: chaos.gamemode
+    usage: /<command> <0|1|2|3|s|c|a|sp> [oyuncu]
   invsee:
-    description: Inspect inventory
-  enderchest:
-    aliases: [ec]
-    description: Open ender chest
-  broadcast:
-    aliases: [bc]
-    description: Broadcast a message
-  staffchat:
-    aliases: [sc]
-    description: Staff chat
-  freeze:
-    description: Freeze or unfreeze a player
+    description: Oyuncu envanterine bak
+    permission: chaos.invsee
+    usage: /<command> <oyuncu>
+  ec:
+    description: Ender sandigi ac
+    aliases: [enderchest]
+    permission: chaos.ec
+    usage: /<command> [oyuncu]
   clearchat:
-    description: Clear chat
-  chatlock:
-    description: Toggle public chat
+    description: Sohbeti temizle
+    aliases: [cc]
+    permission: chaos.clearchat
+  broadcast:
+    description: Duyuru yap
+    aliases: [bc, duyuru]
+    permission: chaos.broadcast
+    usage: /<command> <mesaj>
+  staffchat:
+    description: Yetkili sohbeti
+    aliases: [sc]
+    permission: chaos.staffchat
+    usage: /<command> [mesaj]
+  staffmode:
+    description: Yetkili modu (vanish + fly + god)
+    aliases: [sm]
+    permission: chaos.staffmode
+  stafflist:
+    description: Cevrimici yetkililer
+    aliases: [staff, yetkililer]
+  ping:
+    description: Ping goster
+    usage: /<command> [oyuncu]
+  speed:
+    description: Hiz ayarla
+    permission: chaos.speed
+    usage: /<command> <1-10|reset>
+  sb:
+    description: Scoreboard ac/kapat
+    aliases: [scoreboard]
+    permission: chaos.sb
 
 permissions:
   chaos.admin:
+    description: Admin - giriste ses/title tetikler
     default: op
   chaos.staff:
+    description: Yetkili - stafflist ve staff sohbeti icin
     default: op
-  chaos.moderate:
+  chaos.rank:
     default: op
-  chaos.economy.admin:
+  chaos.tab.edit:
     default: op
+  chaos.reload:
+    default: op
+  chaos.pv:
+    default: true
+  chaos.pv.others:
+    default: op
+  chaos.pv.unlimited:
+    default: op
+  chaos.spawn:
+    default: true
+  chaos.setspawn:
+    default: op
+  chaos.home:
+    default: true
+  chaos.tpa:
+    default: true
+  chaos.tp.bypass:
+    description: Isinlanma bekleme suresini atla
+    default: op
+  chaos.vanish:
+    default: op
+  chaos.vanish.see:
+    default: op
+  chaos.fly:
+    default: op
+  chaos.fly.others:
+    default: op
+  chaos.god:
+    default: op
+  chaos.god.others:
+    default: op
+  chaos.heal:
+    default: op
+  chaos.heal.others:
+    default: op
+  chaos.gamemode:
+    default: op
+  chaos.gamemode.others:
+    default: op
+  chaos.invsee:
+    default: op
+  chaos.ec:
+    default: op
+  chaos.ec.others:
+    default: op
+  chaos.clearchat:
+    default: op
+  chaos.broadcast:
+    default: op
+  chaos.staffchat:
+    default: op
+  chaos.staffmode:
+    default: op
+  chaos.speed:
+    default: op
+  chaos.sb:
+    default: true
+  chaos.ping.others:
+    default: op
+  chaos.chat.color:
+    description: Sohbette renk kodu kullanabilir
+    default: op
+  chaos.*:
+    description: Tum ChaosCore yetkileri
+    default: op
+    children:
+      chaos.admin: true
+      chaos.staff: true
+      chaos.rank: true
+      chaos.tab.edit: true
+      chaos.reload: true
+      chaos.pv: true
+      chaos.pv.others: true
+      chaos.pv.unlimited: true
+      chaos.spawn: true
+      chaos.setspawn: true
+      chaos.home: true
+      chaos.tpa: true
+      chaos.tp.bypass: true
+      chaos.vanish: true
+      chaos.vanish.see: true
+      chaos.fly: true
+      chaos.fly.others: true
+      chaos.god: true
+      chaos.god.others: true
+      chaos.heal: true
+      chaos.heal.others: true
+      chaos.gamemode: true
+      chaos.gamemode.others: true
+      chaos.invsee: true
+      chaos.ec: true
+      chaos.ec.others: true
+      chaos.clearchat: true
+      chaos.broadcast: true
+      chaos.staffchat: true
+      chaos.staffmode: true
+      chaos.speed: true
+      chaos.sb: true
+      chaos.ping.others: true
+      chaos.chat.color: true
