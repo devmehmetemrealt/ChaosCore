@@ -24,7 +24,7 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Derle
+      - name: Eklentiyi derle
         run: mvn -B -ntp clean package
 
       - name: Jar dosyasini yukle
@@ -34,9 +34,56 @@ jobs:
           path: target/ChaosCore-*.jar
           if-no-files-found: error
 
+      - name: Python kur (kaynak paketi icin)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Kaynak paketini uret
+        id: pack
+        run: |
+          pip install pillow
+          python resourcepack/build_pack.py --out ChaosSMP-Pack.zip | tee pack.log
+          echo "sha1=$(sha1sum ChaosSMP-Pack.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Kaynak paketini yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChaosSMP-Pack
+          path: ChaosSMP-Pack.zip
+          if-no-files-found: error
+
+      - name: Paket ozeti
+        run: |
+          {
+            echo "### Kaynak paketi"
+            echo "SHA1: \`${{ steps.pack.outputs.sha1 }}\`"
+            echo ""
+            echo "URL: https://github.com/${{ github.repository }}/releases/download/pack-latest/ChaosSMP-Pack.zip"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # main'e push edilince paket ve jar sabit adresli "pack-latest" surumune yuklenir.
+      # config.yml > resource-pack.url bu adrese, resource-pack.sha1 yukaridaki SHA1'e ayarlanir.
+      - name: pack-latest surumunu guncelle
+        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pack-latest
+          name: Kaynak Paketi (otomatik)
+          body: |
+            Otomatik uretilen kaynak paketi ve eklenti.
+            SHA1: `${{ steps.pack.outputs.sha1 }}`
+          files: |
+            ChaosSMP-Pack.zip
+            target/ChaosCore-*.jar
+          prerelease: true
+          make_latest: false
+
       - name: Release olustur (v* etiketi push edilince)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: target/ChaosCore-*.jar
+          files: |
+            target/ChaosCore-*.jar
+            ChaosSMP-Pack.zip
           generate_release_notes: true
