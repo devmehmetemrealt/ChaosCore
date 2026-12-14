@@ -3,6 +3,7 @@ package net.chaossmp.core.manager;
 import net.chaossmp.core.ChaosCore;
 import net.chaossmp.core.manager.PermissionManager.Group;
 import net.chaossmp.core.util.Text;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -28,20 +29,20 @@ public final class NameTagManager {
     public void setup(Player viewer) {
         if (!enabled()) return;
         Scoreboard board = viewer.getScoreboard();
-        for (Player target : Bukkit.getOnlinePlayers()) assign(board, target);
+        for (Player target : Bukkit.getOnlinePlayers()) assign(viewer, board, target);
     }
 
     /** Hedef oyuncuyu tum izleyicilerin tahtasinda guncelle + tab ismini ayarla. */
     public void update(Player target) {
         if (!enabled()) return;
-        for (Player viewer : Bukkit.getOnlinePlayers()) assign(viewer.getScoreboard(), target);
+        for (Player viewer : Bukkit.getOnlinePlayers()) assign(viewer, viewer.getScoreboard(), target);
         target.playerListName(listName(target));
     }
 
     public void updateAll() {
         if (!enabled()) return;
         for (Player viewer : Bukkit.getOnlinePlayers()) {
-            for (Player target : Bukkit.getOnlinePlayers()) assign(viewer.getScoreboard(), target);
+            for (Player target : Bukkit.getOnlinePlayers()) assign(viewer, viewer.getScoreboard(), target);
         }
         for (Player p : Bukkit.getOnlinePlayers()) p.playerListName(listName(p));
     }
@@ -62,19 +63,24 @@ public final class NameTagManager {
         NamedTextColor color = color(g);
         if (color != null) name = name.color(color);
         Component out = Component.empty();
+        if (plugin.users().isAfk(p)) out = out.append(Text.c("&7[AFK] "));
         if (!g.prefix.isEmpty()) out = out.append(Text.c(g.prefix + " "));
         out = out.append(name);
         if (!g.suffix.isEmpty()) out = out.append(Text.c(" " + g.suffix));
         return out;
     }
 
-    private void assign(Scoreboard board, Player target) {
+    private void assign(Player viewer, Scoreboard board, Player target) {
         Group g = plugin.permissions().getGroup(target.getUniqueId());
         String teamName = teamName(g);
         Team team = board.getTeam(teamName);
         if (team == null) team = board.registerNewTeam(teamName);
 
-        team.prefix(g.prefix.isEmpty() ? Component.empty() : Text.c(g.prefix + " "));
+        Component prefix = g.prefix.isEmpty() ? Component.empty() : Text.c(g.prefix + " ");
+        if (!g.icon.isEmpty() && plugin.packs().isLoaded(viewer)) {
+            prefix = Component.text(g.icon + " ").font(Key.key("chaos", "icons")).color(NamedTextColor.WHITE).append(prefix);
+        }
+        team.prefix(prefix);
         team.suffix(g.suffix.isEmpty() ? Component.empty() : Text.c(" " + g.suffix));
         NamedTextColor color = color(g);
         team.color(color != null ? color : NamedTextColor.WHITE);

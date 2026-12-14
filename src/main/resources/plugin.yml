@@ -130,6 +130,190 @@ commands:
     description: Scoreboard ac/kapat
     aliases: [scoreboard]
     permission: chaos.sb
+  ac:
+    description: Hile korumasi yonetimi
+    permission: chaos.anticheat.alerts
+    usage: /<command> <alerts|info|toggle>
+  register:
+    description: Hesap olustur
+    aliases: [reg, kayit]
+    usage: /<command> <sifre> <sifre tekrar>
+  login:
+    description: Giris yap
+    aliases: [l, giris]
+    usage: /<command> <sifre>
+  changepassword:
+    description: Sifreni degistir
+    aliases: [sifredegistir]
+    usage: /<command> <eski> <yeni>
+  unregister:
+    description: Hesabi sil (yetkili baska oyuncunun hesabini silebilir)
+    usage: /<command> <sifre | oyuncu>
+  at:
+    description: Oyuncuyu sunucudan at
+    aliases: [ckick]
+    permission: chaos.kick
+    usage: /<command> <oyuncu> [sebep]
+  yasakla:
+    description: Oyuncuyu kalici yasakla
+    aliases: [cban]
+    permission: chaos.ban
+    usage: /<command> <oyuncu> [sebep]
+  tempban:
+    description: Sureli yasak (10m, 2h, 7d)
+    permission: chaos.ban
+    usage: /<command> <oyuncu> <sure> [sebep]
+  unban:
+    description: Yasagi kaldir
+    permission: chaos.ban
+    usage: /<command> <oyuncu>
+  mute:
+    description: Oyuncuyu sustur
+    permission: chaos.mute
+    usage: /<command> <oyuncu> [sure] [sebep]
+  unmute:
+    description: Susturmayi kaldir
+    permission: chaos.mute
+    usage: /<command> <oyuncu>
+  freeze:
+    description: Oyuncuyu dondur
+    permission: chaos.freeze
+    usage: /<command> <oyuncu>
+  warn:
+    description: Oyuncuyu uyar
+    permission: chaos.warn
+    usage: /<command> <oyuncu> [sebep]
+  warnings:
+    description: Uyarilari goster
+    permission: chaos.warn
+    usage: /<command> <oyuncu>
+  msg:
+    description: Ozel mesaj
+    aliases: [tell, w, m, fisilda]
+    usage: /<command> <oyuncu> <mesaj>
+  r:
+    description: Son mesaja yanit ver
+    aliases: [reply, yanit]
+    usage: /<command> <mesaj>
+  ignore:
+    description: Oyuncuyu engelle / engeli kaldir
+    aliases: [engelle]
+    usage: /<command> <oyuncu>
+  afk:
+    description: AFK modunu ac/kapat
+  near:
+    description: Yakindaki oyuncular
+    aliases: [yakin]
+  back:
+    description: Onceki konumuna don
+    permission: chaos.home
+  rtp:
+    description: Rastgele isinlan
+    aliases: [rastgele]
+    permission: chaos.home
+  warp:
+    description: Warp noktasina isinlan
+    usage: /<command> <isim>
+  warps:
+    description: Warp listesi
+  setwarp:
+    description: Warp olustur
+    permission: chaos.setspawn
+    usage: /<command> <isim>
+  delwarp:
+    description: Warp sil
+    permission: chaos.setspawn
+    usage: /<command> <isim>
+  hat:
+    description: Elindeki esyayi basina tak
+  trash:
+    description: Cop kutusu
+    aliases: [cop]
+  workbench:
+    description: Portatif uretim masasi
+    aliases: [wb, craft]
+  seen:
+    description: Oyuncunun son gorulme zamani
+    usage: /<command> <oyuncu>
+  playtime:
+    description: Oyun suresi
+    aliases: [sure]
+    usage: /<command> [oyuncu]
+  list:
+    description: Cevrimici oyuncu listesi
+    aliases: [oyuncular, who]
+  report:
+    description: Oyuncu raporla
+    aliases: [rapor]
+    usage: /<command> <oyuncu> <sebep>
+  rehber:
+    description: Kullanim kilavuzu (kitap)
+    aliases: [guide, yardim, help]
+  komutlar:
+    description: Oyuncu komut listesi
+    aliases: [commands]
+  menu:
+    description: Ana menu
+    aliases: [hub, ana]
+  panel:
+    description: Yonetim paneli
+    aliases: [yonetim, adminpanel]
+    permission: chaos.panel
+  skin:
+    description: Skin sec (premium oyuncu adi)
+    usage: /<command> [oyuncu | reset]
+  paket:
+    description: Kaynak paketini yeniden gonder
+    aliases: [resourcepack, rp]
+  ozelcubukal:
+    description: Yonetici dizayn cubugu (WorldEdit baltasi gibi)
+    aliases: [/wand, cubuk]
+    permission: chaos.wand
+  "/pos1":
+    description: Konum 1 sec
+    permission: chaos.wand
+  "/pos2":
+    description: Konum 2 sec
+    permission: chaos.wand
+  "/desel":
+    description: Secimi temizle
+    permission: chaos.wand
+  "/size":
+    description: Secim boyutu
+    permission: chaos.wand
+  "/set":
+    description: Secimi bloklarla doldur
+    permission: chaos.wand
+    usage: /<command> <blok[,blok:yuzde]>
+  "/replace":
+    description: Secimdeki bloklari degistir
+    permission: chaos.wand
+    usage: /<command> <eski> <yeni>
+  "/walls":
+    description: Duvarlari olustur
+    permission: chaos.wand
+    usage: /<command> <blok>
+  "/sphere":
+    description: Kure olustur
+    permission: chaos.wand
+    usage: /<command> <blok> <yaricap> [dolu]
+  "/cyl":
+    description: Silindir olustur
+    permission: chaos.wand
+    usage: /<command> <blok> <yaricap> <yukseklik>
+  "/copy":
+    description: Secimi kopyala
+    permission: chaos.wand
+  "/paste":
+    description: "Yapistir (-a: hava dahil degil)"
+    permission: chaos.wand
+    usage: /<command> [-a]
+  "/undo":
+    description: Geri al
+    permission: chaos.wand
+  "/redo":
+    description: Yinele
+    permission: chaos.wand
 
 permissions:
   chaos.admin:
@@ -204,6 +388,40 @@ permissions:
   chaos.chat.color:
     description: Sohbette renk kodu kullanabilir
     default: op
+  chaos.panel:
+    default: op
+  chaos.kick:
+    default: op
+  chaos.ban:
+    default: op
+  chaos.mute:
+    default: op
+  chaos.freeze:
+    default: op
+  chaos.warn:
+    default: op
+  chaos.teleport:
+    default: op
+  chaos.settings:
+    default: op
+  chaos.wand:
+    default: op
+  chaos.auth.admin:
+    default: op
+  chaos.anticheat.alerts:
+    default: op
+  chaos.anticheat.bypass:
+    default: op
+  chaos.skin.bypass:
+    default: op
+  chaos.skin.others:
+    default: op
+  chaos.afk.exempt:
+    default: op
+  chaos.rtp.bypass:
+    default: op
+  chaos.chat.bypass:
+    default: op
   chaos.*:
     description: Tum ChaosCore yetkileri
     default: op
@@ -242,3 +460,20 @@ permissions:
       chaos.sb: true
       chaos.ping.others: true
       chaos.chat.color: true
+      chaos.panel: true
+      chaos.kick: true
+      chaos.ban: true
+      chaos.mute: true
+      chaos.freeze: true
+      chaos.warn: true
+      chaos.teleport: true
+      chaos.settings: true
+      chaos.wand: true
+      chaos.auth.admin: true
+      chaos.anticheat.alerts: true
+      chaos.anticheat.bypass: true
+      chaos.skin.bypass: true
+      chaos.skin.others: true
+      chaos.afk.exempt: true
+      chaos.rtp.bypass: true
+      chaos.chat.bypass: true

@@ -45,7 +45,8 @@ public final class TabManager {
 
     private Component build(Player p, String section) {
         List<Component> parts = new ArrayList<>();
-        for (String line : cfg.getStringList(section)) {
+        String key = plugin.packs().isLoaded(p) && cfg.contains(section + "-pack") ? section + "-pack" : section;
+        for (String line : cfg.getStringList(key)) {
             parts.add(Text.c(Placeholders.apply(plugin, p, line)));
         }
         return Component.join(JoinConfiguration.newlines(), parts);

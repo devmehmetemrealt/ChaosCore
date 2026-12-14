@@ -40,6 +40,42 @@ public final class DataStore {
         save();
     }
 
+    public YamlConfiguration raw() {
+        return cfg;
+    }
+
+    public boolean flag(String key, boolean def) {
+        return cfg.getBoolean("state." + key, def);
+    }
+
+    public void setFlag(String key, boolean value) {
+        cfg.set("state." + key, value);
+        save();
+    }
+
+    public Map<String, Location> warps() {
+        Map<String, Location> out = new LinkedHashMap<>();
+        ConfigurationSection sec = cfg.getConfigurationSection("warps");
+        if (sec == null) return out;
+        for (String key : sec.getKeys(false)) {
+            Location l = sec.getLocation(key);
+            if (l != null) out.put(key, l);
+        }
+        return out;
+    }
+
+    public void setWarp(String name, Location loc) {
+        cfg.set("warps." + name, loc);
+        save();
+    }
+
+    public boolean delWarp(String name) {
+        if (!cfg.contains("warps." + name)) return false;
+        cfg.set("warps." + name, null);
+        save();
+        return true;
+    }
+
     public Map<String, Location> homes(UUID id) {
         Map<String, Location> out = new LinkedHashMap<>();
         ConfigurationSection sec = cfg.getConfigurationSection("homes." + id);

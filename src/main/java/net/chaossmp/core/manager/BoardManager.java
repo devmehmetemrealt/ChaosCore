@@ -99,7 +99,11 @@ public final class BoardManager {
             return;
         }
 
-        Component title = Text.c(Placeholders.apply(plugin, p, c.getString("scoreboard.title", "&c&lCHAOS SMP")));
+        boolean pack = plugin.packs().isLoaded(p);
+        String rawTitle = pack && c.contains("scoreboard.title-pack")
+                ? c.getString("scoreboard.title-pack", "")
+                : c.getString("scoreboard.title", "&c&lCHAOS SMP");
+        Component title = Text.c(Placeholders.apply(plugin, p, rawTitle));
         if (s.obj == null) {
             s.obj = s.board.registerNewObjective("chaos", Criteria.DUMMY, title);
             s.obj.setDisplaySlot(DisplaySlot.SIDEBAR);
@@ -108,7 +112,9 @@ public final class BoardManager {
             s.obj.displayName(title);
         }
 
-        List<String> lines = c.getStringList("scoreboard.lines");
+        List<String> lines = pack && c.contains("scoreboard.lines-pack")
+                ? c.getStringList("scoreboard.lines-pack")
+                : c.getStringList("scoreboard.lines");
         int n = Math.min(lines.size(), MAX_LINES);
         for (int i = 0; i < MAX_LINES; i++) {
             Team t = s.board.getTeam("ln" + i);

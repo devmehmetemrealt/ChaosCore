@@ -1,21 +1,51 @@
 # ==========================================================
 #  ChaosCore - CHAOS SMP
-#  Renk kodlari: &c &l ... , hex: &#ff8800 , MiniMessage: <gradient:red:gold>yazi</gradient>
+#  Renk kodlari: &c &l ... | hex: &#ff8800 | MiniMessage: <gradient:red:gold>yazi</gradient>
 #  Placeholderlar: %player% %rank% %prefix% %suffix% %online% %max% %ping% %tps%
 #                  %server% %ip% %world% %kills% %deaths% %playtime% %time% %date% %staff%
-#  (Degisiklikten sonra /chaos reload)
+#  Degisiklikten sonra: /chaos reload
 # ==========================================================
 
 server-name: "CHAOS SMP"
-server-ip: "ip-adresin.com"        # %ip% placeholderi icin kendi IP/adresini yaz
+server-ip: "chaosmp.skymc.io"
+discord-link: "https://discord.gg/ornek"     # <-- kendi Discord davetini yaz
 timezone: "Europe/Istanbul"
 prefix: "&8[&c&lCHAOS&8] &7"
+
+# ---- Kayit / Giris sistemi (cracked sunucu icin) ----
+auth:
+  enabled: true
+  session-minutes: 30            # ayni IP'den bu sure icinde tekrar girersen sifre sormaz (0 = kapali)
+  login-timeout-seconds: 60      # bu sure icinde giris yapmazsa atilir
+  min-password-length: 6
+  max-attempts: 5                # yanlis sifre hakki
+  max-accounts-per-ip: 3
+
+security:
+  max-joins-per-10s: 5           # ayni IP'den 10 sn icinde en fazla giris denemesi (bot koruma)
+
+# ---- Kaynak paketi (oyuncu girince otomatik indirilir) ----
+# Paketi GitHub Actions uretir: Releases > "pack-latest" > ChaosSMP-Pack.zip
+# Dosyanin indirme adresini url'ye, workflow ciktisindaki SHA1 degerini sha1'e yaz.
+resource-pack:
+  enabled: true
+  url: ""                        # <-- BOS ise paket gonderilmez
+  sha1: ""
+  required: true                 # true: kabul etmeyen oyuncu sunucuya giremez
+  prompt: "&cCHAOS SMP &7ozel kaynak paketi gerekli!"
+  ready-timeout-seconds: 25      # paket yuklenmezse bu sureden sonra oyuna devam edilir
+
+gui:
+  pack-backgrounds: true         # menulerde ozel zemin (paket yuklu ise)
 
 # ---- Sohbet ----
 chat:
   enabled: true
   format: "%prefix%%player%%suffix% &8» "
-  message-color: "gray"            # oyuncu mesaj rengi (white, gray, ...)
+  message-color: "gray"
+  antispam:
+    enabled: true
+    delay-ms: 1200
 
 # ---- Giris / Cikis mesajlari ----
 join-quit:
@@ -27,25 +57,26 @@ join-quit:
 admin-join:
   enabled: true
   permission: "chaos.admin"
-  audience: "all"                  # all = herkes, self = sadece adminin kendisi
+  audience: "all"                # all = herkes, self = sadece adminin kendisi
   title: "&c&l%player%"
-  subtitle: "&eHos geldin, &6Yonetici&e!"
-  join-message: "&8&m      &r &c&lADMIN &f%player% &csunucuya giris yapti! &8&m      "
+  subtitle: "&eHoş geldin, &6Yönetici&e!"
+  join-message: "&8&m      &r &c&lADMIN &f%player% &csunucuya giriş yaptı! &8&m      "
   sound: "ui.toast.challenge_complete"
   volume: 1.0
   pitch: 1.0
-  fade-in: 10                      # tick (20 tick = 1 saniye)
+  fade-in: 10
   stay: 70
   fade-out: 20
 
 # ---- Karsilama ekrani (her oyuncuya) ----
 welcome:
   enabled: true
+  open-menu: true                # girisin ardindan ana menu (kurallar / yetkililer / oyuncular) acilir
   delay-ticks: 20
   title: "&c&lCHAOS &f&lSMP"
-  subtitle: "&7Hos geldin, &e%player%&7!"
+  subtitle: "&7Hoş geldin, &e%player%&7!"
   first-title: "&c&lCHAOS &f&lSMP"
-  first-subtitle: "&7Ilk kez hos geldin, &e%player%&7!"
+  first-subtitle: "&7İlk kez hoş geldin, &e%player%&7!"
   sound: "entity.experience_orb.pickup"
   volume: 1.0
   pitch: 1.0
@@ -55,30 +86,64 @@ welcome:
   lines:
     - ""
     - "&8&m                                        "
-    - "  &c&lCHAOS SMP &7sunucusuna hos geldin &e%player%&7!"
+    - "  &c&lCHAOS SMP &7sunucusuna hoş geldin &e%player%&7!"
     - ""
-    - "  &c» &7Kurallar: &f/kurallar"
-    - "  &c» &7Discord: &f/discord"
-    - "  &c» &7Kasan: &f/pv  &8| &7Ev: &f/sethome"
-    - "  &c» &7Su an &a%online% &7oyuncu cevrimici"
+    - "  &c» &7Menü: &f/menu &8| &7Rehber: &f/rehber"
+    - "  &c» &7Kurallar: &f/kurallar &8| &7Discord: &f/discord"
+    - "  &c» &7Kasan: &f/pv &8| &7Skin: &f/skin"
+    - "  &c» &7Şu an &a%online% &7oyuncu çevrimiçi"
     - "&8&m                                        "
     - ""
-  first-join-broadcast: "&8&m      &r &a&l+ &f%player% &asunucuya ilk kez katildi! &7(#%count%) &8&m      "
+  first-join-broadcast: "&8&m      &r &a&l+ &f%player% &asunucuya ilk kez katıldı! &7(#%count%) &8&m      "
+
+# ---- Kurallar (menu + /kurallar) ----
+rules:
+  - "Hile, x-ray, macro ve haksız avantaj sağlayan modlar yasaktır."
+  - "Küfür, hakaret, ırkçılık ve reklam yasaktır."
+  - "Griefing (başkasının yapısına zarar verme) ve hırsızlık yasaktır."
+  - "Yetkililere ve diğer oyunculara saygılı ol."
+  - "Bug / glitch kötüye kullanımı yasaktır, bulduğunda yetkililere bildir."
+  - "Hesabını ve şifreni kimseyle paylaşma."
+
+# ---- Boss bar (ekranin ustunde sunucu IP'si) ----
+bossbar:
+  enabled: true
+  color: "RED"                   # PINK BLUE RED GREEN YELLOW PURPLE WHITE
+  overlay: "PROGRESS"            # PROGRESS NOTCHED_6 NOTCHED_10 NOTCHED_12 NOTCHED_20
+  interval-seconds: 8
+  messages:
+    - "&c&lCHAOS SMP &8» &fIP: &e%ip%"
+    - "&7Discord için &e/discord &7yaz &8| &fMenü: &e/menu"
+    - "&c&lCHAOS SMP &8» &fÇevrimiçi: &a%online%&7/&a%max%"
 
 # ---- Scoreboard (ekranin sagindaki menu) ----
+# *-pack varyantlari kaynak paketi yukluyse kullanilir (logo ve ikon fontlari).
 scoreboard:
   enabled: true
   title: "&c&lCHAOS &f&lSMP"
+  title-pack: "<font:chaos:logo></font>"
   lines:
     - "&7%date% &8| &7%time%"
     - ""
     - "&c» &fOyuncu: &e%player%"
-    - "&c» &fRutbe: &e%rank%"
+    - "&c» &fRütbe: &e%rank%"
     - "&c» &fPing: &a%ping%ms"
     - ""
-    - "&c» &fCevrimici: &a%online%&7/&a%max%"
-    - "&c» &fSure: &e%playtime%"
-    - "&c» &fOldurme: &a%kills% &fOlum: &c%deaths%"
+    - "&c» &fÇevrimiçi: &a%online%&7/&a%max%"
+    - "&c» &fSüre: &e%playtime%"
+    - "&c» &fÖldürme: &a%kills% &fÖlüm: &c%deaths%"
+    - ""
+    - "&e%ip%"
+  lines-pack:
+    - "&7%date% &8| &7%time%"
+    - ""
+    - "<font:chaos:icons></font> &fOyuncu: &e%player%"
+    - "<font:chaos:icons></font> &fRütbe: &e%rank%"
+    - "<font:chaos:icons></font> &fPing: &a%ping%ms"
+    - ""
+    - "<font:chaos:icons></font> &fÇevrimiçi: &a%online%&7/&a%max%"
+    - "<font:chaos:icons></font> &fSüre: &e%playtime%"
+    - "<font:chaos:icons></font> &a%kills% &8| <font:chaos:icons></font> &c%deaths%"
     - ""
     - "&e%ip%"
 
@@ -86,22 +151,70 @@ scoreboard:
 nametags:
   enabled: true
 
-# ---- Isinlanma ----
+# ---- Hile korumasi (temel; Grim/Vulcan yerine gecmez) ----
+anticheat:
+  enabled: true
+  setback: true                  # supheli harekette oyuncuyu son guvenli yere geri cek
+  kick-vl: 60                    # bu ihlal puanina ulasan oyuncu atilir
+  speed-limit: 0.95
+  reach-limit: 4.2
+  max-attacks-per-second: 18
+  break-reach: 7.0
+  max-breaks-per-second: 22
+  max-places-per-second: 16
+  checks:
+    speed: true
+    fly: true
+    reach: true
+    killaura: true
+    autoclicker: true
+    nuker: true
+    fastplace: true
+
+# ---- Dizayn cubugu (/ozelcubukal) ----
+wand:
+  max-blocks: 500000             # tek islemde en fazla blok
+  max-copy-blocks: 200000
+  blocks-per-tick: 20000         # sunucuyu dondurmamak icin tick basina blok
+  history: 15                    # /undo gecmisi
+
+# ---- Skin ----
+skin:
+  cooldown-seconds: 30
+  presets:                       # /skin menusunde hazir secenekler (premium hesap adlari)
+    - "Notch"
+    - "jeb_"
+    - "Dream"
+    - "Technoblade"
+    - "Dinnerbone"
+    - "Grumm"
+
+# ---- Cezalar ----
+punishments:
+  warn-ban-threshold: 3          # bu kadar uyarida otomatik sureli yasak (0 = kapali)
+  warn-ban-hours: 24
+
+# ---- Diger ----
+afk:
+  auto-minutes: 5
+rtp:
+  radius: 3000
+  cooldown-seconds: 60
+near:
+  radius: 150
+
 teleport:
   warmup-seconds: 3
   request-timeout-seconds: 60
 
-# ---- Evler ----
 homes:
-  default-limit: 2                 # chaos.homes.<sayi> yetkisiyle artirilir
+  default-limit: 2               # chaos.homes.<sayi> yetkisiyle artirilir
 
-# ---- Oyuncu kasalari (/pv) ----
 pv:
   rows: 6
-  default-vaults: 1                # chaos.pv.<sayi> yetkisiyle artirilir
+  default-vaults: 1              # chaos.pv.<sayi> yetkisiyle artirilir
   max-vaults: 20
 
-# ---- Duyuru ----
 broadcast-format: "&8[&c&lDUYURU&8] &f%msg%"
 
 # ---- Bilgi komutlari (/kurallar /discord /magaza) ----
@@ -110,11 +223,12 @@ info:
     - "&8&m                              "
     - "&c&lCHAOS SMP &7- Kurallar"
     - "&c1. &7Hile / x-ray / macro yasak."
-    - "&c2. &7Kufur, hakaret ve reklam yasak."
-    - "&c3. &7Griefing ve hirsizlik yasak."
-    - "&c4. &7Yetkililere saygili ol."
+    - "&c2. &7Küfür, hakaret ve reklam yasak."
+    - "&c3. &7Griefing ve hırsızlık yasak."
+    - "&c4. &7Yetkililere saygılı ol."
+    - "&7Tüm kurallar için: &f/menu"
     - "&8&m                              "
   discord:
     - "&c» &7Discord: &fhttps://discord.gg/ornek"
   magaza:
-    - "&c» &7Magaza: &fhttps://magaza.ornek.com"
+    - "&c» &7Mağaza: &fhttps://magaza.ornek.com"

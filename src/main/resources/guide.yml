@@ -1,0 +1,23 @@
+# Kullanim klavuzu (/rehber) - her satir bir kitap sayfasi. Sayfa basina ~14 satir sigar.
+# Renk: &c &l ... | Satir sonu: \n | Placeholder: %player% %server% %ip% %online%
+title: "&cCHAOS SMP Rehberi"
+author: "&7CHAOS SMP"
+pages:
+  - "&c&lCHAOS SMP\n&0Hoş geldin, &c%player%&0!\n\nBu rehber sunucuyu kullanmana yardım eder.\n\n&0Sayfalar:\n&01 Başlangıç\n&02 Ev & Işınlanma\n&03 Sohbet & DM\n&04 Kasa & Menü\n&05 Skin & Görünüm\n&06 Güvenlik\n\n&0IP: &c%ip%"
+  - "&c&lBaşlangıç\n\n&0/menu &8- ana menü\n&0/kurallar &8- kurallar\n&0/discord &8- Discord\n&0/magaza &8- mağaza\n&0/stafflist &8- yetkililer\n&0/list &8- oyuncular\n&0/rehber &8- bu kitap\n&0/komutlar &8- komut listesi"
+  - "&c&lEv & Işınlanma\n\n&0/sethome [isim]\n&0/home [isim]\n&0/delhome <isim>\n&0/homes\n&0/spawn\n&0/warp <isim>\n&0/warps\n&0/rtp &8- rastgele ışınlan\n&0/back &8- önceki yer\n&0/tpa <oyuncu>\n&0/tpaccept &8| &0/tpdeny"
+  - "&c&lSohbet & DM\n\n&0/msg <oyuncu> <mesaj>\n&0/r <mesaj> &8- yanıtla\n&0/ignore <oyuncu> &8- engelle / aç\n&0/afk &8- AFK modu\n&0/report <oyuncu> <sebep>\n&0/near &8- yakındakiler\n&0/seen <oyuncu>\n&0/playtime &8- oyun süren"
+  - "&c&lKasa & Eşyalar\n\n&0/pv [no] &8- kasan\n&0/hat &8- elindekini giy\n&0/trash &8- çöp\n&0/workbench &8- el tezgahı\n\n&0Ana menü (/menu) üzerinden hepsine tıklayarak da ulaşabilirsin."
+  - "&c&lSkin & Görünüm\n\n&0/skin <premium isim>\n&0&8 o hesabın skinini alır\n&0/skin reset\n&0/skin &8- skin menüsü\n\n&0Kaynak paketi otomatik yüklenir. Sorun olursa: &c/paket"
+  - "&c&lGüvenlik\n\n&0/register <şifre> <şifre>\n&0/login <şifre>\n&0/changepassword <eski> <yeni>\n\n&0Şifreni kimseyle paylaşma!\n&0Yetkililer asla şifreni istemez.\n\n&0Hile, makro ve x-ray yasaktır; otomatik korumalar aktiftir."
+commands:
+  - "&8&m                              "
+  - "&c&lCHAOS SMP &7- Oyuncu Komutları"
+  - "&c/menu &7ana menü &8| &c/rehber &7kitap &8| &c/kurallar"
+  - "&c/sethome /home /delhome /homes &7evler"
+  - "&c/spawn /warp /warps /rtp /back &7ışınlanma"
+  - "&c/tpa /tpaccept /tpdeny &7ışınlanma isteği"
+  - "&c/msg /r /ignore /afk /near /seen /report"
+  - "&c/pv /hat /trash /workbench &7eşyalar"
+  - "&c/skin &7skin seç &8| &c/sb &7scoreboard aç/kapat"
+  - "&8&m                              "

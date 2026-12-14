@@ -26,6 +26,7 @@ public final class PermissionManager {
         public String prefix = "";
         public String suffix = "";
         public String nameColor = "";
+        public String icon = "";
         public int weight;
         public boolean isDefault;
         public final List<String> parents = new ArrayList<>();
@@ -74,6 +75,7 @@ public final class PermissionManager {
                 g.prefix = s.getString("prefix", "");
                 g.suffix = s.getString("suffix", "");
                 g.nameColor = s.getString("name-color", "");
+                g.icon = s.getString("icon", "");
                 g.weight = s.getInt("weight", 0);
                 g.isDefault = s.getBoolean("default", false);
                 for (String p : s.getStringList("parents")) g.parents.add(p.toLowerCase(Locale.ROOT));
@@ -123,6 +125,7 @@ public final class PermissionManager {
             y.set(b + "prefix", g.prefix);
             y.set(b + "suffix", g.suffix);
             y.set(b + "name-color", g.nameColor);
+            y.set(b + "icon", g.icon);
             y.set(b + "weight", g.weight);
             y.set(b + "default", g.isDefault);
             y.set(b + "parents", g.parents);
@@ -207,6 +210,32 @@ public final class PermissionManager {
 
     public void touchUser(UUID id, String name) {
         userNames.put(id, name);
+    }
+
+    /** Rutbe atanmis veya kisisel yetkisi olan bilinen kullanicilar (uuid -> son isim). */
+    public Map<UUID, String> knownUsers() {
+        Map<UUID, String> out = new LinkedHashMap<>();
+        Set<UUID> ids = new LinkedHashSet<>(userGroups.keySet());
+        ids.addAll(userPerms.keySet());
+        for (UUID id : ids) out.put(id, userNames.getOrDefault(id, id.toString()));
+        return out;
+    }
+
+    /** Cevrimdisi oyuncu icin yetki sorgusu (bakim modu, yetkili listesi vb.). */
+    public boolean has(UUID id, String perm) {
+        Map<String, Boolean> eff = effective(getGroup(id));
+        for (String p : userPerms.getOrDefault(id, List.of())) put(eff, p);
+        perm = perm.toLowerCase(Locale.ROOT);
+        Boolean exact = eff.get(perm);
+        if (exact != null) return exact;
+        boolean result = false;
+        for (Map.Entry<String, Boolean> e : eff.entrySet()) {
+            String k = e.getKey();
+            if (k.equals("*") || (k.endsWith(".*") && perm.startsWith(k.substring(0, k.length() - 1)))) {
+                result = e.getValue();
+            }
+        }
+        return result;
     }
 
     // ------------------------------------------------------------------ yetki hesaplama

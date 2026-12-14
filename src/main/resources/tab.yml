@@ -1,12 +1,23 @@
 # Tab menusu - oyun icinden /tab komutuyla duzenlenebilir.
 # Placeholderlar: %player% %rank% %online% %max% %ping% %tps% %server% %ip% %time% %date% %staff%
+# header-pack / footer-pack: kaynak paketi yukluyse kullanilir (logo + ikon fontlari).
 header:
   - ""
   - "&c&l⚔ CHAOS SMP ⚔"
-  - "&7Hos geldin, &e%player%"
+  - "&7Hoş geldin, &e%player%"
   - ""
 footer:
   - ""
-  - "&7Cevrimici: &a%online%&7/&a%max%   &8|   &7Ping: &a%ping%ms   &8|   &7TPS: &a%tps%"
+  - "&7Çevrimiçi: &a%online%&7/&a%max%   &8|   &7Ping: &a%ping%ms   &8|   &7TPS: &a%tps%"
+  - "&e%ip%"
+  - ""
+header-pack:
+  - ""
+  - "<font:chaos:logo></font>"
+  - "&7Hoş geldin, &e%player%"
+  - ""
+footer-pack:
+  - ""
+  - "<font:chaos:icons></font> &a%online%&7/&a%max%   &8|   <font:chaos:icons></font> &a%ping%ms   &8|   &7TPS: &a%tps%"
   - "&e%ip%"
   - ""

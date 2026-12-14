@@ -5,9 +5,11 @@
 #              Yasaklamalari (-x) joker yetkiden SONRA yaz.
 # prefix    : isimden once gorunur (bosluk otomatik eklenir)
 # name-color: isim rengi (white, gray, red, gold ...)
+# icon      : kaynak paketi yukluyse sohbet/name tag'de gorunen rutbe ikonu (chaos:icons fontu)
 groups:
   default:
     display: "Oyuncu"
+    icon: "\ue105"
     prefix: "&7[Oyuncu]"
     suffix: ""
     name-color: "gray"
@@ -19,6 +21,7 @@ groups:
       - chaos.homes.2
   vip:
     display: "VIP"
+    icon: "\ue104"
     prefix: "&a[VIP]"
     name-color: "green"
     weight: 10
@@ -29,6 +32,7 @@ groups:
       - chaos.chat.color
   helper:
     display: "Helper"
+    icon: "\ue103"
     prefix: "&9[Helper]"
     name-color: "blue"
     weight: 50
@@ -40,10 +44,20 @@ groups:
       - chaos.vanish.see
       - chaos.invsee
       - chaos.clearchat
+      - chaos.panel
+      - chaos.kick
+      - chaos.mute
+      - chaos.warn
+      - chaos.freeze
+      - chaos.teleport
+      - chaos.anticheat.alerts
+      - chaos.chat.bypass
+      - chaos.afk.exempt
       - minecraft.command.kick
       - minecraft.command.teleport
   mod:
     display: "Moderator"
+    icon: "\ue102"
     prefix: "&6[Mod]"
     name-color: "gold"
     weight: 70
@@ -54,10 +68,13 @@ groups:
       - chaos.tp.bypass
       - chaos.pv.others
       - chaos.heal
+      - chaos.ban
+      - chaos.settings
       - minecraft.command.ban
       - minecraft.command.pardon
   admin:
     display: "Admin"
+    icon: "\ue101"
     prefix: "&c&l[Admin]"
     name-color: "red"
     weight: 90
@@ -68,6 +85,7 @@ groups:
       - bukkit.command.*
   owner:
     display: "Kurucu"
+    icon: "\ue100"
     prefix: "&4&l[Kurucu]"
     name-color: "dark_red"
     weight: 100
